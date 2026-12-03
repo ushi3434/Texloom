@@ -1,0 +1,21 @@
+[
+  {
+    "label": "CMake: Configure (Debug)",
+    "command": "cmd",
+    "args": ["/c", "scripts\\msvc.cmd", "cmake", "--preset", "debug"]
+  },
+  {
+    "label": "CMake: Build (Debug)",
+    "command": "cmd",
+    "args": ["/c", "scripts\\msvc.cmd", "cmake", "--build", "--preset", "debug"]
+  },
+  {
+    "label": "Run: texloom (Debug)",
+    "command": "./build/debug/cli/texloom.exe"
+  },
+  {
+    "label": "Run: texloom-gui (Debug)",
+    "command": "./build/debug/gui/texloom-gui.exe"
+  },
+
+]

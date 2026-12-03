@@ -1,0 +1,21 @@
+BasedOnStyle: Microsoft
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+# 属性の行分けを維持する（clang-format 23以降）
+BreakAfterAttributes: LeaveAll
+# --- 波括弧の改行設定 (Allmanスタイル) ---
+BreakBeforeBraces: Allman
+# --- 1行記述の許容設定 ---
+# クラス定義内の短い関数/メソッドの一行記述を許可 (例: int GetX() const { return m_x; })
+AllowShortFunctionsOnASingleLine: Inline
+# 通常の if / for / while などは改行を強制
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Inline
+# --- インデントと配置 ---
+IndentCaseLabels: true
+AccessModifierOffset: -4
+SpaceBeforeParens: ControlStatements
