@@ -10,12 +10,21 @@
     "args": ["/c", "scripts\\msvc.cmd", "cmake", "--build", "--preset", "debug"]
   },
   {
-    "label": "Run: texloom (Debug)",
+    "label": "Run: texloom-cli (Debug)",
     "command": "./build/debug/cli/texloom.exe"
   },
   {
     "label": "Run: texloom-gui (Debug)",
     "command": "./build/debug/gui/texloom-gui.exe"
   },
-
+  {
+    "label": "Build & Run: texloom-cli (Debug)",
+    "command": "cmd",
+    "args": ["/c", "scripts\\build_run.cmd", "debug", "texloom", "cli\\texloom.exe"]
+  },
+  {
+    "label": "Build & Run: texloom-gui (Debug)",
+    "command": "cmd",
+    "args": ["/c", "scripts\\build_run.cmd", "debug", "texloom-gui", "gui\\texloom-gui.exe"]
+  }
 ]
