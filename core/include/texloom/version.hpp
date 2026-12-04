@@ -14,5 +14,7 @@
 
 namespace texloom
 {
-    std::string_view version();
+
+std::string_view version();
+
 }

@@ -12,10 +12,10 @@
 
 #pragma once
 
+#include "texloom/error.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <vector>
-#include "texloom/error.hpp"
 
 namespace texloom
 {
