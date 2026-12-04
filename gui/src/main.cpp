@@ -15,7 +15,6 @@
 #include "imgui_impl_opengl3.h"
 #include "texloom/version.hpp"
 #include <GLFW/glfw3.h>
-#include <gl/gl.h>
 
 GLFWwindow *pWindow;
 ImGuiContext *pImGuiContext;
@@ -28,8 +27,13 @@ void uninitImGui();
 
 int main()
 {
-    initGL();
-    initImGui();
+    bool result;
+
+    result = initGL();
+    if(!result) return 1;
+
+    result = initImGui();
+    if(!result) return 1;
 
     while (!glfwWindowShouldClose(pWindow))
     {
@@ -51,6 +55,7 @@ int main()
         glfwGetFramebufferSize(pWindow, &width, &height);
         glViewport(0, 0, width, height);
         glClearColor(0.1f,0.1f,0.12f,1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
         glfwSwapBuffers(pWindow);
     }
@@ -85,24 +90,29 @@ bool initGL()
 
 bool initImGui()
 {
+    if(!pWindow) return false;
+
     IMGUI_CHECKVERSION();
     pImGuiContext = ImGui::CreateContext();
+    ImGui::GetIO().IniFilename = nullptr;
     ImGui::StyleColorsDark();
     ImGui_ImplGlfw_InitForOpenGL(pWindow, true);
-    ImGui_ImplOpenGL3_Init("#version330");
+    ImGui_ImplOpenGL3_Init("#version 330");
 
     return true;
 }
 
 void uninitGL()
 {
-    ImGui_ImplOpenGL3_Shutdown();
-    ImGui_ImplGlfw_Shutdown();
-    ImGui::DestroyContext();
+    if(!pWindow) return;
+
+    glfwDestroyWindow(pWindow);
+    glfwTerminate();
 }
 
 void uninitImGui()
 {
-    glfwDestroyWindow(pWindow);
-    glfwTerminate();
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
 }
