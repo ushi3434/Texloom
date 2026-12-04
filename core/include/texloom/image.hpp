@@ -5,41 +5,43 @@
 
  ------------------------------------------------------------------------------
 
- Date   : 2026/12/03
+ Date   : 2026/12/04
  Author : Ushimaru Hayato
 
 ===============================================================================*/
 
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <vector>
+#include "texloom/error.hpp"
 
 namespace texloom
 {
 
 struct Image
 {
-    uint32_t width = 0;
-    uint32_t height = 0;
-    std::vector<uint8_t> pixels; // 並びは行優先 R,G,B,A
+    std::uint32_t width = 0;
+    std::uint32_t height = 0;
+    std::vector<std::uint8_t> pixels; // 並びは行優先 R,G,B,A
 
     // チャンネル数
-    static constexpr uint32_t kNumChannel = 4;
+    static constexpr std::uint32_t kNumChannel = 4;
+
+    // テクスチャの最大サイズ (とりあえずDirectX11・12の最大値を上限とする)
+    static constexpr std::uint32_t kMaxDimension = 16384;
 
     /// @brief 全ピクセルを0埋めで確保したImageを返すファクトリ関数
-    static Image create(uint32_t _width, uint32_t _height)
-    {
-        return Image{_width, _height, std::vector<uint8_t>(static_cast<std::size_t>(_width) * _height * kNumChannel, 0u)};
-    }
+    static Result<Image> create(std::uint32_t width, std::uint32_t height);
 
     bool empty() const noexcept { return width == 0 || height == 0 || pixels.empty(); }
 
     /// @brief ピクセル数を返す
-    size_t pixel_count() const noexcept { return static_cast<size_t>(width) * height; }
+    std::size_t pixel_count() const noexcept { return static_cast<std::size_t>(width) * height; }
 
     /// @brief 画像全体のバイト数を返す
-    size_t byte_size() const noexcept { return pixel_count() * kNumChannel; }
+    std::size_t byte_size() const noexcept { return pixel_count() * kNumChannel; }
 };
 
 } // namespace texloom

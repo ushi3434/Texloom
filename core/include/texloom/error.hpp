@@ -19,15 +19,17 @@
 namespace texloom
 {
 
-enum class ErrorCode : uint32_t
+enum class ErrorCode : std::uint32_t
 {
-    FileNotFound,      // 入力ファイルが開けない
-    IoError,           // 読み書きエラー
-    UnsupportedFormat, // 未対応フォーマット
+    FileNotFound,       // 入力ファイルが開けない
+    IoError,            // 読み書きエラー
+    UnsupportedFormat,  // 未対応フォーマット
     DecodeFailed,
     EncodeFailed,
-    InvalidRecipe,    // チャンネル指定不正・入力画像インデックス範囲外など
-    DimensionMismatch // パッキング時に入力画像同士のサイズが一致しない
+    InvalidRecipe,      // チャンネル指定不正・入力画像インデックス範囲外など
+    InvalidDimension,   // 不正なサイズ(0x0,100000x100000とか)
+    DimensionMismatch,  // パッキング時に入力画像同士のサイズが一致しない
+    OutOfMemory,        // 実行環境のメモリが不足
 };
 
 struct Error
