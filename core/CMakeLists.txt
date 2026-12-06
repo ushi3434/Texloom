@@ -1,6 +1,7 @@
 add_library(texloom_core STATIC
     src/version.cpp
     src/image.cpp
+    src/transform.cpp
 )
 
 # 別名エイリアスを用意しておくと、依存側で texloom::core と書けて綺麗

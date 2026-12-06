@@ -26,6 +26,7 @@ enum class ErrorCode : std::uint32_t
     UnsupportedFormat, // 未対応フォーマット
     DecodeFailed,
     EncodeFailed,
+    InvalidInput,
     InvalidRecipe,     // チャンネル指定不正・入力画像インデックス範囲外など
     InvalidDimension,  // 不正なサイズ(0x0,100000x100000とか)
     DimensionMismatch, // パッキング時に入力画像同士のサイズが一致しない
