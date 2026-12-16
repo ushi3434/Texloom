@@ -39,6 +39,7 @@ add_library(texloom_core STATIC
     src/transform.cpp
     src/codec.cpp
     src/io.cpp
+    src/pipeline.cpp
 )
 
 # 別名エイリアスを用意しておくと、依存側で texloom::core と書けて綺麗
